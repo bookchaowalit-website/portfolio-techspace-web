@@ -24,7 +24,7 @@ flowchart LR
   AG --> TS
   REST --> HEALTH["/api/mcp/health: public, status and uptime only"]
   PUSH["push or PR"] --> CI["CI + security workflows"]
-  PUSH -.-> VERCEL["Vercel Git integration deploy, not gated by CI [ต้องยืนยัน]"]
+  PUSH -.->|"push to main"| VERCEL["Vercel Git link deploys main (verified 2026-11-28), not gated by CI"]
   VERCEL --> SMOKE["deploy-smoke.yml on a successful Production deployment: GET /, then /api/health commit marker, then /stack/nextjs"]
 ```
 
@@ -35,7 +35,7 @@ Sources: `src/app/page.tsx`, `src/lib/mdx.ts`, `src/app/stack/[slug]/page.tsx`, 
 - หน้าเว็บอ่านบันทึกจากไฟล์ MDX (6 รายการ) แต่ MCP และ REST อ่านจาก `src/data/tech-stacks.ts` (12 รายการ) สองพื้นผิวจึงแสดงแค็ตตาล็อกไม่ตรงกัน (ตรงกับที่ `PRODUCT.md` ระบุ)
 - production ตั้ง `MCP_API_TOKEN` หรือไม่ [ต้องยืนยัน]: `PRODUCT.md` ผลตรวจ 2026-10-22 ว่า endpoint เปิดสาธารณะ ส่วนโค้ดไม่บังคับ bearer เมื่อไม่ได้ตั้ง token
 - rate limiter (เฉพาะ `/api/mcp`) เก็บใน memory ของ instance เดียว (Map); ผลบน Vercel หลาย instance [ต้องยืนยัน]
-- `PRODUCT.md` (2026-10-22/23) ว่า Git link ของ Vercel ชี้ repo เก่าและ push ไม่ deploy แต่ workflow `deploy-smoke.yml` ถูกออกแบบให้รันเมื่อ Vercel Git deploy สำเร็จ; สถานะวันนี้ [ต้องยืนยัน]
+- Vercel Git link ของโปรเจกต์ `bookchaowalit-techspace-frontend` ชี้ repo นี้ branch production `main` (ตรวจผ่าน Vercel API 2026-11-28) push ไป main จึง deploy และ workflow `deploy-smoke.yml` รันเมื่อ deploy สำเร็จ; production = `6512730` ส่วน main HEAD `a19e013` ล้ำหน้าเฉพาะ commit ใน `docs/`
 - ไม่มี product analytics; Sentry (errors only) เมื่อมี DSN (`beforeSend` ลบ request, user, breadcrumbs, extra, ตัด query/hash ใน URL และข้อความ error, ไม่ส่ง performance transaction) ตั้งบน Vercel จริงหรือไม่ [ต้องยืนยัน]
 
 ## To-Be (docs/measurement/KPI-PLAN.md และ PRODUCT.md)
@@ -49,7 +49,7 @@ flowchart LR
   GRID --> ONE
   V --> PH["PostHog free tier: write-up reach, filter use (KPI-PLAN)"]
   AGENT -.->|"server handler of tools/call only, fields tool and ok (KPI-L-02)"| PH
-  PUSH["push to main"] --> DEPLOY["Vercel Git deploy (owner action D9)"]
+  PUSH["push to main"] --> DEPLOY["Vercel Git deploy (owner action D9 done, verified 2026-11-28)"]
 ```
 
 Sources: `docs/measurement/KPI-PLAN.md` (KPI-O-01, KPI-L-01, KPI-L-02; owner decision D4), `PRODUCT.md` §What it does not do, §Live and deploy state
@@ -60,10 +60,9 @@ Sources: `docs/measurement/KPI-PLAN.md` (KPI-O-01, KPI-L-01, KPI-L-02; owner dec
 |---|---|---|---|---|
 | G1 | เว็บอ่าน MDX 6 รายการ แต่ MCP/REST อ่าน `tech-stacks.ts` 12 รายการ → แค็ตตาล็อกเดียวกันทั้งสองพื้นผิว (PRODUCT.md ระบุว่าเป็นความไม่ตรงกัน) | todo | claude | `PRODUCT.md` §What it does not do; `src/lib/mcp/tools.ts` |
 | G2 | ไม่มี product analytics → PostHog ตามข้อกำหนด KPI (D4) ซึ่งยังไม่มี account หรือ key | blocked | owner | `docs/measurement/KPI-PLAN.md`; `PRODUCT.md` (ไม่มี PostHog account) |
-| G3 | push ไป main ไม่ deploy (Vercel Git link ชี้ repo เก่า ตาม PRODUCT.md) → Vercel Git deploy (D9) | decide | owner | `PRODUCT.md` §Live and deploy state [ต้องยืนยัน] |
+| G3 | push ไป main ไม่ deploy (Vercel Git link ชี้ repo เก่า ตาม PRODUCT.md) → Vercel Git deploy (D9) | done | owner | `PRODUCT.md` §Live and deploy state; Vercel API 2026-11-28: project `bookchaowalit-techspace-frontend` Git link → `bookchaowalit-website/portfolio-techspace-web`, production branch `main` |
 | G4 | deploy smoke ตรวจ `/` ก่อนรอ commit marker จึงอาจตรวจ deployment เก่าช่วง alias ย้าย → ตรวจ marker ก่อน | todo | claude | `PRODUCT.md` §Known limits; `scripts/deploy-smoke.sh` |
 
 ## Open questions
 
-- Vercel Git link ของโปรเจกต์นี้ถูกเชื่อมกับ repo ปัจจุบันแล้วหรือยัง (PRODUCT.md ลงวันที่ 2026-10-22)
 - `MCP_API_TOKEN` ตั้งบน production หรือไม่ (PRODUCT.md ว่า endpoint จริงเป็น public ณ 2026-10-22)
