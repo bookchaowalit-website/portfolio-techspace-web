@@ -60,9 +60,7 @@ It is a working-use catalog with case notes, not a badge wall or an unqualified 
 ## Live and deploy state
 
 - Live: https://techspace.bookchaowalit.com (HTTP 200 on 2026-10-22).
-- The Vercel project is linked to the old repository name and is deployed by CLI only; pushes to `main` do not deploy.
-  The Next.js 15.5.28 / sharp 0.35.5 security patch was deployed on 2026-10-23 (D9a). Later changes on `main`,
-  including Sentry, reach the live site only after the owner reconnects Vercel Git (owner action D9).
+- The Vercel project `bookchaowalit-techspace-frontend` is Git-linked to this repository, production branch `main`: a push to `main` starts a production deploy. Verified 2026-11-28 via the Vercel API: production was at commit `6512730` (deployed via Vercel Git). CI and the Vercel deploy run separately.
 
 ## Known limits
 
