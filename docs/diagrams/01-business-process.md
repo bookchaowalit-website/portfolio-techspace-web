@@ -24,7 +24,7 @@ flowchart LR
   AG --> TS
   REST --> HEALTH["/api/mcp/health: public, status and uptime only"]
   PUSH["push or PR"] --> CI["CI + security workflows"]
-  PUSH -.->|"push to main"| VERCEL["Vercel Git link deploys main (verified 2026-11-28), not gated by CI"]
+  PUSH -.->|"push to main"| VERCEL["Vercel Git link builds main, production updates when the build succeeds (verified 2026-11-28), not gated by CI"]
   VERCEL --> SMOKE["deploy-smoke.yml on a successful Production deployment: GET /, then /api/health commit marker, then /stack/nextjs"]
 ```
 
