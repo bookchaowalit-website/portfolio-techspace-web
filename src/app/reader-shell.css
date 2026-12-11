@@ -159,6 +159,8 @@
 .rs-prose :where(h1, h2, h3, h4):lang(th) { line-height: 1.45; letter-spacing: 0; }
 .rs-prose a { color: var(--rs-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .rs-prose a:hover { text-decoration-thickness: 2px; }
+/* A link alone in a list item is a 24px target at least (the floor's target-size row). */
+.rs-prose li > a { display: inline-flex; align-items: center; min-height: 24px; }
 .rs-prose :where(ul, ol) { padding-left: 1.4em; }
 .rs-prose ul { list-style: disc; }
 .rs-prose ol { list-style: decimal; }
