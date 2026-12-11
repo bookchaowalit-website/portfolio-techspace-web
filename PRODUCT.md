@@ -53,7 +53,7 @@ It is a working-use catalog with case notes, not a badge wall or an unqualified 
 
 - The MCP tools read `src/data/tech-stacks.ts` (12 entries), not the 6 MDX write-ups the web page shows, so the two
   surfaces disagree on what is in the catalog.
-- No project-to-technology relationship map, no "100+ projects" and no usage-frequency data. The portfolio card
+- No project-to-technology relationship map, no "100+ projects" and no usage-frequency score. The only usage figures are the live-site counts in `content/usage-evidence.json`, made by `scripts/tech-usage-evidence.py` from the Vercel registry and the repository files. The portfolio card
   claimed those (card claims review, 2026-10); none is built.
 - No product analytics yet (D4 chose PostHog free tier; no account or key exists); see `docs/measurement/KPI-PLAN.md`.
 

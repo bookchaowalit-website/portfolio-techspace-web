@@ -1,0 +1,580 @@
+{
+  "schema_version": "techspace.usage-evidence.v1",
+  "registry": "vercel-projects.yaml",
+  "live_sites": 48,
+  "archived_or_paused_skipped": 94,
+  "unmatched_repositories": 0,
+  "techs": {
+    "react": {
+      "count": 45,
+      "sites": [
+        {
+          "site": "agency.bookchaowalit.com",
+          "url": "https://agency.bookchaowalit.com"
+        },
+        {
+          "site": "agencyrenting.bookchaowalit.com",
+          "url": "https://agencyrenting.bookchaowalit.com"
+        },
+        {
+          "site": "ai-art-gallery.bookchaowalit.com",
+          "url": "https://ai-art-gallery.bookchaowalit.com"
+        },
+        {
+          "site": "analytics-dashboard.bookchaowalit.com",
+          "url": "https://analytics-dashboard.bookchaowalit.com"
+        },
+        {
+          "site": "artblog.bookchaowalit.com",
+          "url": "https://artblog.bookchaowalit.com"
+        },
+        {
+          "site": "bookchaowalit.com",
+          "url": "https://bookchaowalit.com"
+        },
+        {
+          "site": "bookreading.bookchaowalit.com",
+          "url": "https://bookreading.bookchaowalit.com"
+        },
+        {
+          "site": "chat-playground.bookchaowalit.com",
+          "url": "https://chat-playground.bookchaowalit.com"
+        },
+        {
+          "site": "devhub.bookchaowalit.com",
+          "url": "https://devhub.bookchaowalit.com"
+        },
+        {
+          "site": "devtools.bookchaowalit.com",
+          "url": "https://devtools.bookchaowalit.com"
+        },
+        {
+          "site": "digital-products.bookchaowalit.com",
+          "url": "https://digital-products.bookchaowalit.com"
+        },
+        {
+          "site": "farming.bookchaowalit.com",
+          "url": "https://farming.bookchaowalit.com"
+        },
+        {
+          "site": "game-collection.bookchaowalit.com",
+          "url": "https://game-collection.bookchaowalit.com"
+        },
+        {
+          "site": "goal-tracker.bookchaowalit.com",
+          "url": "https://goal-tracker.bookchaowalit.com"
+        },
+        {
+          "site": "habit-tracker.bookchaowalit.com",
+          "url": "https://habit-tracker.bookchaowalit.com"
+        },
+        {
+          "site": "invoice-generator.bookchaowalit.com",
+          "url": "https://invoice-generator.bookchaowalit.com"
+        },
+        {
+          "site": "knowledgehub.bookchaowalit.com",
+          "url": "https://knowledgehub.bookchaowalit.com"
+        },
+        {
+          "site": "life-tierlist-web.vercel.app",
+          "url": "https://life-tierlist-web.vercel.app"
+        },
+        {
+          "site": "linerichmenu.bookchaowalit.com",
+          "url": "https://linerichmenu.bookchaowalit.com"
+        },
+        {
+          "site": "marketing.bookchaowalit.com",
+          "url": "https://marketing.bookchaowalit.com"
+        },
+        {
+          "site": "pomodoro-timer.bookchaowalit.com",
+          "url": "https://pomodoro-timer.bookchaowalit.com"
+        },
+        {
+          "site": "projects-showcase.bookchaowalit.com",
+          "url": "https://projects-showcase.bookchaowalit.com"
+        },
+        {
+          "site": "real-estate.bookchaowalit.com",
+          "url": "https://real-estate.bookchaowalit.com"
+        },
+        {
+          "site": "recommendation-engine.bookchaowalit.com",
+          "url": "https://recommendation-engine.bookchaowalit.com"
+        },
+        {
+          "site": "sentiment-analyzer.bookchaowalit.com",
+          "url": "https://sentiment-analyzer.bookchaowalit.com"
+        },
+        {
+          "site": "seo-analyzer.bookchaowalit.com",
+          "url": "https://seo-analyzer.bookchaowalit.com"
+        },
+        {
+          "site": "solo-agency-cyber-security.vercel.app",
+          "url": "https://solo-agency-cyber-security.vercel.app"
+        },
+        {
+          "site": "solo-agency-defense-aerospace.vercel.app",
+          "url": "https://solo-agency-defense-aerospace.vercel.app"
+        },
+        {
+          "site": "solo-agency-energy.vercel.app",
+          "url": "https://solo-agency-energy.vercel.app"
+        },
+        {
+          "site": "solo-agency-governance-risk.vercel.app",
+          "url": "https://solo-agency-governance-risk.vercel.app"
+        },
+        {
+          "site": "solo-agency-healthcare.vercel.app",
+          "url": "https://solo-agency-healthcare.vercel.app"
+        },
+        {
+          "site": "solo-agency-industrial-infrastructu.vercel.app",
+          "url": "https://solo-agency-industrial-infrastructu.vercel.app"
+        },
+        {
+          "site": "solo-agency-insurance-risk-transfer.vercel.app",
+          "url": "https://solo-agency-insurance-risk-transfer.vercel.app"
+        },
+        {
+          "site": "solo-agency-investment-asset-manage.vercel.app",
+          "url": "https://solo-agency-investment-asset-manage.vercel.app"
+        },
+        {
+          "site": "solo-agency-legal.vercel.app",
+          "url": "https://solo-agency-legal.vercel.app"
+        },
+        {
+          "site": "solo-agency-real-estate.vercel.app",
+          "url": "https://solo-agency-real-estate.vercel.app"
+        },
+        {
+          "site": "solo-agency-science-deep-tech.vercel.app",
+          "url": "https://solo-agency-science-deep-tech.vercel.app"
+        },
+        {
+          "site": "solo-agency-talent.vercel.app",
+          "url": "https://solo-agency-talent.vercel.app"
+        },
+        {
+          "site": "solo-agency-technology.vercel.app",
+          "url": "https://solo-agency-technology.vercel.app"
+        },
+        {
+          "site": "solo-agency-transactions-corporate.vercel.app",
+          "url": "https://solo-agency-transactions-corporate.vercel.app"
+        },
+        {
+          "site": "techblog.bookchaowalit.com",
+          "url": "https://techblog.bookchaowalit.com"
+        },
+        {
+          "site": "techspace.bookchaowalit.com",
+          "url": "https://techspace.bookchaowalit.com"
+        },
+        {
+          "site": "todo-board.bookchaowalit.com",
+          "url": "https://todo-board.bookchaowalit.com"
+        },
+        {
+          "site": "tracking.bookchaowalit.com",
+          "url": "https://tracking.bookchaowalit.com"
+        },
+        {
+          "site": "webhook-tester.bookchaowalit.com",
+          "url": "https://webhook-tester.bookchaowalit.com"
+        }
+      ]
+    },
+    "nextjs": {
+      "count": 45,
+      "sites": [
+        {
+          "site": "agency.bookchaowalit.com",
+          "url": "https://agency.bookchaowalit.com"
+        },
+        {
+          "site": "agencyrenting.bookchaowalit.com",
+          "url": "https://agencyrenting.bookchaowalit.com"
+        },
+        {
+          "site": "ai-art-gallery.bookchaowalit.com",
+          "url": "https://ai-art-gallery.bookchaowalit.com"
+        },
+        {
+          "site": "analytics-dashboard.bookchaowalit.com",
+          "url": "https://analytics-dashboard.bookchaowalit.com"
+        },
+        {
+          "site": "artblog.bookchaowalit.com",
+          "url": "https://artblog.bookchaowalit.com"
+        },
+        {
+          "site": "bookchaowalit.com",
+          "url": "https://bookchaowalit.com"
+        },
+        {
+          "site": "bookreading.bookchaowalit.com",
+          "url": "https://bookreading.bookchaowalit.com"
+        },
+        {
+          "site": "chat-playground.bookchaowalit.com",
+          "url": "https://chat-playground.bookchaowalit.com"
+        },
+        {
+          "site": "devhub.bookchaowalit.com",
+          "url": "https://devhub.bookchaowalit.com"
+        },
+        {
+          "site": "devtools.bookchaowalit.com",
+          "url": "https://devtools.bookchaowalit.com"
+        },
+        {
+          "site": "digital-products.bookchaowalit.com",
+          "url": "https://digital-products.bookchaowalit.com"
+        },
+        {
+          "site": "farming.bookchaowalit.com",
+          "url": "https://farming.bookchaowalit.com"
+        },
+        {
+          "site": "game-collection.bookchaowalit.com",
+          "url": "https://game-collection.bookchaowalit.com"
+        },
+        {
+          "site": "goal-tracker.bookchaowalit.com",
+          "url": "https://goal-tracker.bookchaowalit.com"
+        },
+        {
+          "site": "habit-tracker.bookchaowalit.com",
+          "url": "https://habit-tracker.bookchaowalit.com"
+        },
+        {
+          "site": "invoice-generator.bookchaowalit.com",
+          "url": "https://invoice-generator.bookchaowalit.com"
+        },
+        {
+          "site": "knowledgehub.bookchaowalit.com",
+          "url": "https://knowledgehub.bookchaowalit.com"
+        },
+        {
+          "site": "life-tierlist-web.vercel.app",
+          "url": "https://life-tierlist-web.vercel.app"
+        },
+        {
+          "site": "linerichmenu.bookchaowalit.com",
+          "url": "https://linerichmenu.bookchaowalit.com"
+        },
+        {
+          "site": "marketing.bookchaowalit.com",
+          "url": "https://marketing.bookchaowalit.com"
+        },
+        {
+          "site": "pomodoro-timer.bookchaowalit.com",
+          "url": "https://pomodoro-timer.bookchaowalit.com"
+        },
+        {
+          "site": "projects-showcase.bookchaowalit.com",
+          "url": "https://projects-showcase.bookchaowalit.com"
+        },
+        {
+          "site": "real-estate.bookchaowalit.com",
+          "url": "https://real-estate.bookchaowalit.com"
+        },
+        {
+          "site": "recommendation-engine.bookchaowalit.com",
+          "url": "https://recommendation-engine.bookchaowalit.com"
+        },
+        {
+          "site": "sentiment-analyzer.bookchaowalit.com",
+          "url": "https://sentiment-analyzer.bookchaowalit.com"
+        },
+        {
+          "site": "seo-analyzer.bookchaowalit.com",
+          "url": "https://seo-analyzer.bookchaowalit.com"
+        },
+        {
+          "site": "solo-agency-cyber-security.vercel.app",
+          "url": "https://solo-agency-cyber-security.vercel.app"
+        },
+        {
+          "site": "solo-agency-defense-aerospace.vercel.app",
+          "url": "https://solo-agency-defense-aerospace.vercel.app"
+        },
+        {
+          "site": "solo-agency-energy.vercel.app",
+          "url": "https://solo-agency-energy.vercel.app"
+        },
+        {
+          "site": "solo-agency-governance-risk.vercel.app",
+          "url": "https://solo-agency-governance-risk.vercel.app"
+        },
+        {
+          "site": "solo-agency-healthcare.vercel.app",
+          "url": "https://solo-agency-healthcare.vercel.app"
+        },
+        {
+          "site": "solo-agency-industrial-infrastructu.vercel.app",
+          "url": "https://solo-agency-industrial-infrastructu.vercel.app"
+        },
+        {
+          "site": "solo-agency-insurance-risk-transfer.vercel.app",
+          "url": "https://solo-agency-insurance-risk-transfer.vercel.app"
+        },
+        {
+          "site": "solo-agency-investment-asset-manage.vercel.app",
+          "url": "https://solo-agency-investment-asset-manage.vercel.app"
+        },
+        {
+          "site": "solo-agency-legal.vercel.app",
+          "url": "https://solo-agency-legal.vercel.app"
+        },
+        {
+          "site": "solo-agency-real-estate.vercel.app",
+          "url": "https://solo-agency-real-estate.vercel.app"
+        },
+        {
+          "site": "solo-agency-science-deep-tech.vercel.app",
+          "url": "https://solo-agency-science-deep-tech.vercel.app"
+        },
+        {
+          "site": "solo-agency-talent.vercel.app",
+          "url": "https://solo-agency-talent.vercel.app"
+        },
+        {
+          "site": "solo-agency-technology.vercel.app",
+          "url": "https://solo-agency-technology.vercel.app"
+        },
+        {
+          "site": "solo-agency-transactions-corporate.vercel.app",
+          "url": "https://solo-agency-transactions-corporate.vercel.app"
+        },
+        {
+          "site": "techblog.bookchaowalit.com",
+          "url": "https://techblog.bookchaowalit.com"
+        },
+        {
+          "site": "techspace.bookchaowalit.com",
+          "url": "https://techspace.bookchaowalit.com"
+        },
+        {
+          "site": "todo-board.bookchaowalit.com",
+          "url": "https://todo-board.bookchaowalit.com"
+        },
+        {
+          "site": "tracking.bookchaowalit.com",
+          "url": "https://tracking.bookchaowalit.com"
+        },
+        {
+          "site": "webhook-tester.bookchaowalit.com",
+          "url": "https://webhook-tester.bookchaowalit.com"
+        }
+      ]
+    },
+    "typescript": {
+      "count": 46,
+      "sites": [
+        {
+          "site": "agency.bookchaowalit.com",
+          "url": "https://agency.bookchaowalit.com"
+        },
+        {
+          "site": "agencyrenting.bookchaowalit.com",
+          "url": "https://agencyrenting.bookchaowalit.com"
+        },
+        {
+          "site": "ai-art-gallery.bookchaowalit.com",
+          "url": "https://ai-art-gallery.bookchaowalit.com"
+        },
+        {
+          "site": "analytics-dashboard.bookchaowalit.com",
+          "url": "https://analytics-dashboard.bookchaowalit.com"
+        },
+        {
+          "site": "artblog.bookchaowalit.com",
+          "url": "https://artblog.bookchaowalit.com"
+        },
+        {
+          "site": "bookchaowalit.com",
+          "url": "https://bookchaowalit.com"
+        },
+        {
+          "site": "bookreading.bookchaowalit.com",
+          "url": "https://bookreading.bookchaowalit.com"
+        },
+        {
+          "site": "chat-playground.bookchaowalit.com",
+          "url": "https://chat-playground.bookchaowalit.com"
+        },
+        {
+          "site": "devhub.bookchaowalit.com",
+          "url": "https://devhub.bookchaowalit.com"
+        },
+        {
+          "site": "devtools-vr-starter.vercel.app",
+          "url": "https://devtools-vr-starter.vercel.app"
+        },
+        {
+          "site": "devtools.bookchaowalit.com",
+          "url": "https://devtools.bookchaowalit.com"
+        },
+        {
+          "site": "digital-products.bookchaowalit.com",
+          "url": "https://digital-products.bookchaowalit.com"
+        },
+        {
+          "site": "farming.bookchaowalit.com",
+          "url": "https://farming.bookchaowalit.com"
+        },
+        {
+          "site": "game-collection.bookchaowalit.com",
+          "url": "https://game-collection.bookchaowalit.com"
+        },
+        {
+          "site": "goal-tracker.bookchaowalit.com",
+          "url": "https://goal-tracker.bookchaowalit.com"
+        },
+        {
+          "site": "habit-tracker.bookchaowalit.com",
+          "url": "https://habit-tracker.bookchaowalit.com"
+        },
+        {
+          "site": "invoice-generator.bookchaowalit.com",
+          "url": "https://invoice-generator.bookchaowalit.com"
+        },
+        {
+          "site": "knowledgehub.bookchaowalit.com",
+          "url": "https://knowledgehub.bookchaowalit.com"
+        },
+        {
+          "site": "life-tierlist-web.vercel.app",
+          "url": "https://life-tierlist-web.vercel.app"
+        },
+        {
+          "site": "linerichmenu.bookchaowalit.com",
+          "url": "https://linerichmenu.bookchaowalit.com"
+        },
+        {
+          "site": "marketing.bookchaowalit.com",
+          "url": "https://marketing.bookchaowalit.com"
+        },
+        {
+          "site": "pomodoro-timer.bookchaowalit.com",
+          "url": "https://pomodoro-timer.bookchaowalit.com"
+        },
+        {
+          "site": "projects-showcase.bookchaowalit.com",
+          "url": "https://projects-showcase.bookchaowalit.com"
+        },
+        {
+          "site": "real-estate.bookchaowalit.com",
+          "url": "https://real-estate.bookchaowalit.com"
+        },
+        {
+          "site": "recommendation-engine.bookchaowalit.com",
+          "url": "https://recommendation-engine.bookchaowalit.com"
+        },
+        {
+          "site": "sentiment-analyzer.bookchaowalit.com",
+          "url": "https://sentiment-analyzer.bookchaowalit.com"
+        },
+        {
+          "site": "seo-analyzer.bookchaowalit.com",
+          "url": "https://seo-analyzer.bookchaowalit.com"
+        },
+        {
+          "site": "solo-agency-cyber-security.vercel.app",
+          "url": "https://solo-agency-cyber-security.vercel.app"
+        },
+        {
+          "site": "solo-agency-defense-aerospace.vercel.app",
+          "url": "https://solo-agency-defense-aerospace.vercel.app"
+        },
+        {
+          "site": "solo-agency-energy.vercel.app",
+          "url": "https://solo-agency-energy.vercel.app"
+        },
+        {
+          "site": "solo-agency-governance-risk.vercel.app",
+          "url": "https://solo-agency-governance-risk.vercel.app"
+        },
+        {
+          "site": "solo-agency-healthcare.vercel.app",
+          "url": "https://solo-agency-healthcare.vercel.app"
+        },
+        {
+          "site": "solo-agency-industrial-infrastructu.vercel.app",
+          "url": "https://solo-agency-industrial-infrastructu.vercel.app"
+        },
+        {
+          "site": "solo-agency-insurance-risk-transfer.vercel.app",
+          "url": "https://solo-agency-insurance-risk-transfer.vercel.app"
+        },
+        {
+          "site": "solo-agency-investment-asset-manage.vercel.app",
+          "url": "https://solo-agency-investment-asset-manage.vercel.app"
+        },
+        {
+          "site": "solo-agency-legal.vercel.app",
+          "url": "https://solo-agency-legal.vercel.app"
+        },
+        {
+          "site": "solo-agency-real-estate.vercel.app",
+          "url": "https://solo-agency-real-estate.vercel.app"
+        },
+        {
+          "site": "solo-agency-science-deep-tech.vercel.app",
+          "url": "https://solo-agency-science-deep-tech.vercel.app"
+        },
+        {
+          "site": "solo-agency-talent.vercel.app",
+          "url": "https://solo-agency-talent.vercel.app"
+        },
+        {
+          "site": "solo-agency-technology.vercel.app",
+          "url": "https://solo-agency-technology.vercel.app"
+        },
+        {
+          "site": "solo-agency-transactions-corporate.vercel.app",
+          "url": "https://solo-agency-transactions-corporate.vercel.app"
+        },
+        {
+          "site": "techblog.bookchaowalit.com",
+          "url": "https://techblog.bookchaowalit.com"
+        },
+        {
+          "site": "techspace.bookchaowalit.com",
+          "url": "https://techspace.bookchaowalit.com"
+        },
+        {
+          "site": "todo-board.bookchaowalit.com",
+          "url": "https://todo-board.bookchaowalit.com"
+        },
+        {
+          "site": "tracking.bookchaowalit.com",
+          "url": "https://tracking.bookchaowalit.com"
+        },
+        {
+          "site": "webhook-tester.bookchaowalit.com",
+          "url": "https://webhook-tester.bookchaowalit.com"
+        }
+      ]
+    },
+    "rust": {
+      "count": 0,
+      "sites": []
+    },
+    "roboflow": {
+      "count": 0,
+      "sites": []
+    },
+    "databricks": {
+      "count": 0,
+      "sites": []
+    }
+  }
+}
