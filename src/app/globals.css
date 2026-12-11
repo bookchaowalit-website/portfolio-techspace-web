@@ -1,11 +1,127 @@
 @import "tailwindcss";
 @import "./reader-shell.css";
 
+/*
+ * Tech Space identity: a circuit board. Solder-mask green, copper traces, silkscreen labels in mono. Chakra Petch for
+ * headings, IBM Plex Sans for reading, JetBrains Mono for labels. Signature: the tool list is a row of parts wired
+ * to one copper bus: a trace runs down the left and a branch with a via pad reaches each card.
+ * The Reader shell file stays byte for byte; this layer re-points its tokens and dresses its pieces.
+ *
+ * Contrast (WCAG, light / dark): --rs-fg on --rs-bg 13.4 / 14.4; --rs-muted on --rs-bg 6.6 / 8.8 and on --rs-surface
+ * 7.3 / 7.5; --rs-accent (copper) on --rs-bg 6.2 / 7.7 and on --rs-surface 6.8 / 6.5; button text 9.4 / 6.1;
+ * --rs-tag-fg on --rs-tag-bg 12.0 / 9.6; --rs-field-line 3.9 / 5.2 on --rs-bg (UI needs 3:1). Traces and pads are decoration.
+ */
+:root {
+  --rs-bg: #e8f1ea;
+  --rs-surface: #f7fbf8;
+  --rs-fg: #0c2a1c;
+  --rs-muted: #3d5a4a;
+  --rs-line: #b5cfbd;
+  --rs-field-line: #5f7d6b;
+  --rs-hover: rgb(15 81 50 / 8%);
+  --rs-accent: #8a4511;
+  --rs-button: #0f5132;
+  --rs-button-hover: #0b3f27;
+  --rs-on-button: #ffffff;
+  --rs-focus: #8a4511;
+  --rs-tag-bg: #d7e7dc;
+  --rs-tag-fg: #0c2a1c;
+  --rs-code-bg: #0f3222;
+  --rs-code-fg: #e7f3ea;
+  --rs-quote: #b86a2c;
+  --ts-trace: #b86a2c;
+  --ts-pad: #e8f1ea;
+  --ts-board: #0f5132;
+  --ts-on-board: #ffffff;
+  --ts-dot: rgb(15 81 50 / 13%);
+  --ts-display: var(--font-display, "Segoe UI"), "Segoe UI", sans-serif;
+  --rs-font: var(--font-body, -apple-system), -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", "Sukhumvit Set", Thonburi, sans-serif;
+  --rs-mono: var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rs-bg: #0a2418; --rs-surface: #0f3222; --rs-fg: #e7f3ea; --rs-muted: #a9c4b2; --rs-line: #1f5a3e; --rs-field-line: #6f9a80;
+    --rs-hover: rgb(232 162 106 / 12%); --rs-accent: #e8a26a; --rs-button: #d98b4e; --rs-button-hover: #e8a26a; --rs-on-button: #0a2418;
+    --rs-focus: #e8a26a; --rs-tag-bg: #143d2a; --rs-tag-fg: #d6eadc; --rs-code-bg: #06180f; --rs-code-fg: #e7f3ea; --rs-quote: #c07a3e;
+    --ts-trace: #c07a3e; --ts-pad: #0a2418; --ts-board: #06180f; --ts-on-board: #e7f3ea; --ts-dot: rgb(192 122 62 / 16%);
+  }
+}
+
 html, body { margin: 0; background: var(--rs-bg); }
+/* The board: a fine grid of through-holes behind everything. */
+.rs { background-color: var(--rs-bg); background-image: radial-gradient(var(--ts-dot) 1.2px, transparent 1.6px); background-size: 24px 24px; }
+
+/* Headings in Chakra Petch; labels (eyebrow, meta, tags, chips, counts) as mono silkscreen. */
+.rs-brand, .rs-head h1, .rs-article-head h1, .rs-entry h2, .rs-entry h3, .rs-empty h2, .rs-prose :where(h1, h2, h3, h4) { font-family: var(--ts-display); }
+.rs-eyebrow, .rs-entry-meta, .rs-tag, .rs-chip, .rs-count, .rs-meta, .rs-search-label, .rs-pager a span { font-family: var(--rs-mono); }
+
+/* Top bar: the board edge, a copper trace along the bottom, the brand led by a little chip. */
+.rs .rs-top { background: var(--ts-board); border-bottom: 3px solid var(--ts-trace); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.rs .rs-brand { align-items: center; color: var(--ts-on-board); font-size: 19px; font-weight: 700; letter-spacing: .02em; padding-top: 0; }
+.rs .rs-brand::before { content: ""; flex: none; width: 16px; height: 16px; border: 2px solid var(--ts-trace); border-radius: 2px; background: var(--ts-board); box-shadow: -5px 0 0 -3px var(--ts-trace), 5px 0 0 -3px var(--ts-trace); }
+.rs .rs-brand small { color: var(--ts-on-board); opacity: .88; font-family: var(--rs-mono); font-size: 13px; }
+.rs .rs-nav a { color: var(--ts-on-board); font-family: var(--rs-mono); font-size: 14px; border-radius: 4px; text-decoration: underline; text-decoration-color: var(--ts-trace); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.rs .rs-nav a:hover { background: rgb(255 255 255 / 12%); }
+.rs .rs-nav a[aria-current="page"] { color: var(--ts-on-board); }
+.rs .rs-top :focus-visible { outline-color: #f0b88a; }
+
+/* Page head */
+.rs-head .rs-eyebrow, .rs-article-head .rs-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--rs-accent); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.rs-head .rs-eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--ts-trace); box-shadow: 28px 0 0 -0.5px transparent; }
+.rs-head h1, .rs-article-head h1 { font-size: clamp(34px, 5.6vw, 58px); font-weight: 700; letter-spacing: -.005em; line-height: 1.05; }
+
+/* Buttons and controls: square-cornered parts. */
+.rs .rs-button, .rs .rs-plain, .rs .rs-chip, .rs .rs-search input, .rs .rs-back, .rs .rs-copy { border-radius: 4px; }
+.rs .rs-button { font-family: var(--rs-mono); font-weight: 600; letter-spacing: .02em; }
+.rs .rs-plain { text-decoration: underline; text-underline-offset: 4px; }
+.rs .rs-search input { background: var(--rs-surface); font-family: var(--rs-mono); }
+.rs .rs-search-label { padding-left: 0; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; }
+.rs .rs-chip { background: var(--rs-surface); font-size: 14px; }
+.rs .rs-chip[aria-current="page"] { border-color: var(--rs-button); background: var(--rs-button); color: var(--rs-on-button); }
+.rs .rs-count { font-size: 14px; }
+
+/* Signature: the tool cards hang off one copper bus. A trace runs down the left from pad to pad; each card gets a
+   branch trace and a via pad where it joins. Pure decoration (pseudo-elements), so screen readers get nothing. */
+.rs .rs-toolbar + .rs-count { margin-top: 16px; }
+.rs .rs-count + .rs-list { margin-top: 20px; }
+.rs .rs-list:not([data-layout="cards"]) { gap: 14px; padding-left: 34px; }
+.rs .rs-list:not([data-layout="cards"]) > li { position: relative; }
+.rs .rs-list:not([data-layout="cards"]) > li + li { border-top: 0; }
+.rs .rs-list:not([data-layout="cards"]) > li::before { content: ""; position: absolute; left: -23px; top: 30px; width: 23px; height: 3px; background: var(--ts-trace); }
+.rs .rs-list:not([data-layout="cards"]) > li::after { content: ""; position: absolute; z-index: 1; left: -29px; top: 24px; width: 15px; height: 15px; border: 3px solid var(--ts-trace); border-radius: 50%; background: var(--ts-pad); box-sizing: border-box; }
+/* The bus segment from this card's pad down to the next one. */
+.rs .rs-list:not([data-layout="cards"]) > li:not(:last-child) > .rs-entry::before { content: ""; position: absolute; left: -23px; top: 30px; width: 3px; height: calc(100% + 14px); background: var(--ts-trace); }
+/* Cards: a board part with a copper pin-1 corner. */
+.rs .rs-list .rs-entry { gap: 8px; padding: 18px 20px; background: linear-gradient(225deg, var(--ts-trace) 0 12px, var(--rs-surface) 12px); border: 2px solid var(--rs-line); border-radius: 6px; }
+.rs .rs-list .rs-entry:hover { border-color: var(--ts-trace); }
+.rs .rs-entry h2, .rs .rs-entry h3 { font-size: 22px; font-weight: 700; }
+.rs .rs-entry:hover .rs-entry-link { color: var(--rs-accent); }
+.rs .rs-entry-meta { color: var(--rs-accent); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.rs .rs-tag { border-radius: 3px; font-size: 13px; }
+
+/* Empty state and the 404 */
+.rs .rs-empty { border: 2px dashed var(--ts-trace); border-radius: 6px; background: var(--rs-surface); }
 
 /* Tool page: the logo (when the entry has a real one), the official-site link and my note. */
 .ts-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0 0 20px; }
-.ts-logo { width: 48px; height: 48px; object-fit: contain; }
+.ts-logo { width: 48px; height: 48px; object-fit: contain; padding: 4px; border: 2px solid var(--rs-line); border-radius: 4px; background: #ffffff; }
 .ts-note { max-width: var(--rs-measure); margin: 0 0 24px; padding: 12px 16px; border-left: 3px solid var(--rs-quote); background: var(--rs-surface); font-size: 16px; line-height: 1.6; }
 /* The named sites in the usage sentence are links: underlined, so they do not rely on colour alone. */
 .ts-note a { color: var(--rs-accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.rs .rs-article-head { border-bottom: 3px solid var(--ts-trace); }
+.rs .rs-prose pre { border-radius: 4px; border-color: var(--ts-trace); }
+.rs .rs-pager a { border-radius: 4px; background: var(--rs-surface); }
+
+/* Footer: a trace across the board edge. */
+.rs .rs-foot { border-top: 3px solid var(--ts-trace); font-family: var(--rs-mono); font-size: 13px; }
+
+@media (max-width: 640px) {
+  .rs .rs-list:not([data-layout="cards"]) { padding-left: 26px; }
+  .rs .rs-list:not([data-layout="cards"]) > li::before { left: -18px; width: 18px; }
+  .rs .rs-list:not([data-layout="cards"]) > li::after { left: -26px; }
+  .rs .rs-list:not([data-layout="cards"]) > li:not(:last-child) > .rs-entry::before { left: -20px; }
+  .rs .rs-list .rs-entry { padding: 16px; }
+}
+@media (forced-colors: active) {
+  .rs .rs-list > li::before, .rs .rs-list > li::after, .rs .rs-list .rs-entry::before { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; }
+}
