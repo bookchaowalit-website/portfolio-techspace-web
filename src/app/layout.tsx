@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Chakra_Petch, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono, Space_Mono } from "next/font/google";
 import { OG_IMAGE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Font variables sit on <html>: the tokens live on :root and read them from there (see src/app/globals.css).
-// Chakra Petch for headings, IBM Plex Sans for reading, JetBrains Mono for the silkscreen labels.
-const display = Chakra_Petch({ variable: "--font-display", subsets: ["latin"], weight: ["600", "700"] });
+// Space Mono for headings, IBM Plex Sans for reading, JetBrains Mono for the silkscreen labels.
+const display = Space_Mono({ variable: "--font-display", subsets: ["latin"], weight: ["400", "700"] });
 const body = IBM_Plex_Sans({ variable: "--font-body", subsets: ["latin"], weight: ["400", "600"] });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
 

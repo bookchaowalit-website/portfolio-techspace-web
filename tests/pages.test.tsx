@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("next/font/google", () => ({ Chakra_Petch: () => ({ variable: "display" }), IBM_Plex_Sans: () => ({ variable: "body" }), JetBrains_Mono: () => ({ variable: "mono" }) }));
+vi.mock("next/font/google", () => ({ IBM_Plex_Sans: () => ({ variable: "body" }), JetBrains_Mono: () => ({ variable: "mono" }), Space_Mono: () => ({ variable: "display" }) }));
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("NOT_FOUND"); } }));
 // next-mdx-remote/rsc needs the React Server Components build; render the source as plain text here.
 vi.mock("next-mdx-remote/rsc", () => ({

@@ -1,7 +1,9 @@
 # Techspace design
 
-**Identity (2026-12-11):** a circuit board — solder-mask green, copper traces, silkscreen labels in mono; the tool
-cards are parts wired to one copper bus.
+**Identity (round 2, 2026-12-11):** a bare circuit board in matte black: ENIG-gold pads and traces, white
+silkscreen, one dark theme on purpose. Round 1 (green solder mask, copper, pale green page) read almost the same as
+Knowledge Hub and Goals (dark green header, pale green page, green search button, the same chips), so the board,
+the type, the header and every control shape changed.
 
 The site uses the shared **Reader shell** structure (`src/app/reader-shell.css`, `src/components/reader-shell.tsx`,
 rules in `READER.md`; shell files byte for byte). The identity is a layer in `src/app/globals.css` that re-points the
@@ -9,28 +11,32 @@ rules in `READER.md`; shell files byte for byte). The identity is a layer in `sr
 
 ## Type
 
-- Headings: **Chakra Petch** 600/700 (`--font-display`).
+- Headings and the brand: **Space Mono** 700 (`--font-display`).
 - Reading: **IBM Plex Sans** 400/600 (`--font-body`).
-- Labels (eyebrow, meta line, tags, chips, counts, nav, footer, buttons): **JetBrains Mono** (`--font-mono`).
+- Labels (eyebrow, meta line, tags, chips, counts, nav, footer, buttons): **JetBrains Mono** (`--font-mono`), mostly capitals.
 
-## Palette and contrast (WCAG, light / dark)
+## Palette and contrast (WCAG, one theme, `color-scheme: dark`)
 
-| Role | Light | Dark | Ratio |
-|---|---|---|---|
-| Board / text | `#e8f1ea` / `#0c2a1c` | `#0a2418` / `#e7f3ea` | 13.4 / 14.4 |
-| Muted text | `#3d5a4a` | `#a9c4b2` | 6.6 / 8.8 (7.3 / 7.5 on cards) |
-| Copper accent (links, meta) | `#8a4511` | `#e8a26a` | 6.2 / 7.7 (6.8 / 6.5 on cards) |
-| Button | white on `#0f5132` | `#0a2418` on `#d98b4e` | 9.4 / 6.1 |
-| Tags | `#0c2a1c` on `#d7e7dc` | `#d6eadc` on `#143d2a` | 12.0 / 9.6 |
-| Field edges | `#5f7d6b` | `#6f9a80` | 3.9 / 5.2 (UI needs 3:1) |
+| Role | Value | Ratio |
+|---|---|---|
+| Board / text | `#101311` / `#eef1ea` | 16.4 (15.1 on cards `#181c19`) |
+| Muted text | `#aab3aa` | 8.7 / 8.0 on cards |
+| Gold (links, meta, chips, nav) | `#d9ad4f` | 8.9 / 8.2 on cards |
+| Button and selected chip | `#101311` on `#d9ad4f` | 8.9 |
+| Tags | `#dfe4dc` on `#252a26` | 11.3 |
+| Connector bar | `#eef1ea` / gold on `#07090a` | 17.5 / 9.5 |
+| Field edges | `#6d776e` | 4.0 (UI needs 3:1) |
 
-Traces (`#b86a2c` / `#c07a3e`), via pads and the through-hole dot grid are decoration.
+Traces (`#8a7034`), vias and the gold fingers are decoration.
 
 ## Signature
 
-- **Trace lines linking cards**: the tool list has a copper bus down the left; each card gets a branch trace and a via
-  pad where it joins, and the bus runs pad to pad (pseudo-elements only, nothing for screen readers).
-- Cards carry a copper pin-1 corner; the top bar is the board edge with a copper trace and a small chip mark.
+- **Edge connector top bar**: a black strip whose lower edge is a row of gold fingers; the brand mark is a chip package
+  (gold legs, pin-1 dot); nav links are square gold-rimmed pads, the current one filled.
+- **Part footprints on a gold bus**: each tool card hangs off one gold bus by a branch trace and a square SMD pad, has
+  gold pins down its left edge and a silkscreen designator (U1, U2...) in the corner (generated content with empty alt
+  text, so screen readers skip it).
+- Search and filters are square pads (no pills); the footer sits under a dashed V-score break line.
 
 ## Pages
 
@@ -40,4 +46,4 @@ Traces (`#b86a2c` / `#c07a3e`), via pads and the through-hole dot grid are decor
 - Tool page (`/stack/[slug]`): back link, category and status tags, the h1, added date / experience / reading
   time, the real logo when the entry has one, a separate "Official site" link, my note, the MDX body, then previous/next.
 - Ratings and "projects used" are not shown: they are personal notes, not evidence.
-- Floor: text ≥ 12px, targets ≥ 44px, 4.5:1 text in light and dark, forced colors (traces drawn in CanvasText).
+- Floor: text ≥ 12px, targets ≥ 44px, 4.5:1 text (one dark theme), forced colors (traces, pads and fingers drawn in CanvasText).
