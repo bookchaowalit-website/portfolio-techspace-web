@@ -1,10 +1,11 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { ArticleHeader, EmptyState, EntryList, Pager, Prose, Reader, ReaderFoot, ReaderHead, ReaderTop, ResultCount, SearchForm, TagFilter, formatDate, matchesQuery, neighbours } from "@/components/reader-shell";
+import { type Usage, usageFor, usageSentence } from "@/lib/usage";
 import type { MDXTechStack } from "@/types/mdx-tech-stack";
 
 const SOURCE = "https://github.com/bookchaowalit-website/portfolio-techspace-web";
-const NOTE = "Hand-written notes on the tools I use, one MDX file each. Status and experience are my own reading, not a benchmark.";
+const NOTE = "Hand-written notes on the tools I use. Status and experience are my own reading, not a benchmark.";
 
 export function Frame({ children, current }: { children: ReactNode; current?: "tools" }) {
   return (
@@ -40,7 +41,7 @@ export function HomeView({ stacks, query, category }: { stacks: MDXTechStack[]; 
       <ReaderHead
         eyebrow="Working reference"
         title="The tools I use, and why."
-        lede="A short write-up per tool: what it is for, how I use it, and where I am with it. Each entry is one MDX file in the repository."
+        lede="A short write-up per tool: what it is for, how I use it, and where I am with it."
       />
       <div className="rs-toolbar">
         <SearchForm label="Search tools" placeholder="Name, tag or note" defaultValue={query} hidden={category ? { category } : {}} clearHref={homeHref("", category)} />
@@ -58,7 +59,7 @@ export function HomeView({ stacks, query, category }: { stacks: MDXTechStack[]; 
           entries={shown.map((stack) => ({
             href: `/stack/${stack.slug}`,
             title: stack.name,
-            summary: stack.description,
+            summary: `${stack.description.replace(/\.?$/, ".")} ${usageSentence(usageFor(stack.slug, stack.status, stack.usageExamples))}`,
             meta: [stack.category, stack.status, `${stack.experience} experience`],
             tags: stack.tags.slice(0, 4),
           }))}
@@ -77,9 +78,22 @@ export function logoFor(stack: Pick<MDXTechStack, "imageUrl">): string | undefin
   return stack.imageUrl && !stack.imageUrl.includes("placeholder") ? stack.imageUrl : undefined;
 }
 
+/** The usage sentence for a tool page: the named sites are links; the rest is the same wording as the list. */
+export function UsageLine({ usage }: { usage: Usage }) {
+  if (!usage.sites.length) return <>{usageSentence(usage)}</>;
+  const links = usage.sites.map((item, i) => (
+    <Fragment key={item.url}>
+      {i > 0 ? (i === usage.sites.length - 1 ? " and " : ", ") : null}
+      <a href={item.url} rel="noopener">{item.site}</a>
+    </Fragment>
+  ));
+  return <>Used in {usage.count} of my {usage.live} live sites, including {links}.</>;
+}
+
 export function StackView({ stack, stacks, body }: { stack: MDXTechStack; stacks: MDXTechStack[]; body: ReactNode }) {
   const { previous, next } = neighbours(stacks, stacks.findIndex((item) => item.slug === stack.slug));
   const logo = logoFor(stack);
+  const usage = usageFor(stack.slug, stack.status, stack.usageExamples);
   return (
     <Frame>
       <article>
@@ -95,6 +109,7 @@ export function StackView({ stack, stacks, body }: { stack: MDXTechStack; stacks
           {logo ? <img className="ts-logo" src={logo} alt="" width={48} height={48} /> : null}
           {stack.url ? <a className="rs-button" href={stack.url} rel="noopener">Official site<span className="rs-sr"> of {stack.name}</span></a> : null}
         </div>
+        <p className="ts-note"><UsageLine usage={usage} /></p>
         {stack.notes ? <p className="ts-note"><strong>My note:</strong> {stack.notes}</p> : null}
         <Prose>{body}</Prose>
         <Pager

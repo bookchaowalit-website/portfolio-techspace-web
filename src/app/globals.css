@@ -7,3 +7,5 @@ html, body { margin: 0; background: var(--rs-bg); }
 .ts-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0 0 20px; }
 .ts-logo { width: 48px; height: 48px; object-fit: contain; }
 .ts-note { max-width: var(--rs-measure); margin: 0 0 24px; padding: 12px 16px; border-left: 3px solid var(--rs-quote); background: var(--rs-surface); font-size: 16px; line-height: 1.6; }
+/* The named sites in the usage sentence are links: underlined, so they do not rely on colour alone. */
+.ts-note a { color: var(--rs-accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

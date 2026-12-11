@@ -17,6 +17,8 @@ export interface MDXTechStackFrontmatter {
   difficulty?: 'Easy' | 'Medium' | 'Hard';
   learningResources?: string[];
   projectsUsed?: string[];
+  /** Live-site hosts named on the tool page as examples; each must appear in content/usage-evidence.json. */
+  usageExamples?: string[];
 }
 
 export interface MDXTechStack extends MDXTechStackFrontmatter {

@@ -88,6 +88,26 @@ Also found and fixed in this pass, unrelated to MCP protocol wiring:
   never referenced; the JSX below it hardcodes every card directly. Same
   pattern found in several sibling repos this pass.
 
+## Usage evidence
+
+The tool page and the list say how many of the owner's live sites use each tool. The counts are
+in `content/usage-evidence.json`, written by `scripts/tech-usage-evidence.py` from the Vercel
+registry (`repository-catalog/registries/vercel-projects.yaml` in the hub) and the local clones.
+A site is live when its registry entry has a URL and no status (archived or paused entries are
+skipped). A tool counts for a site only when that repository's own package.json, Cargo.toml,
+pyproject.toml, requirements or databricks.yml names it.
+
+```bash
+python3 scripts/tech-usage-evidence.py \
+  --registry ~/code/bookchaowalit-empire/repository-catalog/registries/vercel-projects.yaml \
+  --repos ~/code/bookchaowalit-empire/repositories/github
+```
+
+Re-run it and commit the JSON when a site is added, archived or stops using a tool. The
+`usageExamples` list in a tool's MDX frontmatter names the sites shown as links; a name the
+evidence does not confirm is not shown. The script needs PyYAML and writes only public site
+hosts and URLs, not repository names.
+
 ## Stack
 
 Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 ·
