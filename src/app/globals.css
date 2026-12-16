@@ -88,7 +88,8 @@ html, body { margin: 0; background: var(--rs-bg); }
 .rs .rs-search input { border-width: 2px; background: var(--rs-code-bg); color: var(--rs-fg); font-family: var(--rs-mono); }
 .rs .rs-search-label { padding-left: 0; color: var(--rs-muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
 .rs .rs-chip { border: 2px solid var(--ts-gold); background: transparent; color: var(--ts-gold); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
-.rs .rs-chip small { color: inherit; }
+/* Full opacity: the shell's .85 would take the light theme's dark gold count below 4.5:1. */
+.rs .rs-chip small { color: inherit; opacity: 1; }
 .rs .rs-chip[aria-current="page"] { border-color: var(--ts-gold); background: var(--ts-gold); color: var(--rs-on-button); }
 .rs .rs-count { color: var(--rs-muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
 
