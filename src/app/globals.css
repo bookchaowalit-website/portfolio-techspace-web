@@ -2,43 +2,55 @@
 @import "./reader-shell.css";
 
 /*
- * Tech Space identity (round 2, 2026-12-11): a bare circuit board in matte black. ENIG-gold pads and traces,
- * white silkscreen, one dark theme on purpose (a board does not change colour with the room). Space Mono for
+ * Tech Space identity (round 2, 2026-12-11): a bare circuit board. Dark (the main look): matte black, ENIG-gold pads
+ * and traces, white silkscreen. Light: the same board with a white solder mask, dark-gold pads and black silkscreen.
+ * The theme follows the system setting, as the Reader shell does. Space Mono for
  * headings, IBM Plex Sans for reading, JetBrains Mono for silkscreen labels. The top bar is an edge connector with
  * gold fingers; the brand is a chip package; filters are square solder pads; each tool card is a part footprint with
  * a designator (U1, U2...) and hangs off one gold bus. The Reader shell file stays byte for byte.
  *
- * Contrast (WCAG formula, one theme): --rs-fg on --rs-bg 16.4, on --rs-surface 15.1; --rs-muted on --rs-bg 8.7, on
+ * Contrast, light (WCAG formula): --rs-fg on --rs-bg 15.6, on --rs-surface 17.3; --rs-muted 5.9 / 6.6; --rs-accent
+ * (dark gold) 5.9 / 6.5; button text #ffffff on dark gold 6.6; --rs-tag-fg on --rs-tag-bg 8.1; --rs-field-line 3.7 on
+ * --rs-bg. Connector bar (#e9e4d3): text 13.8, nav gold 5.2, tagline 5.3.
+ * Contrast, dark: --rs-fg on --rs-bg 16.4, on --rs-surface 15.1; --rs-muted on --rs-bg 8.7, on
  * --rs-surface 8.0; --rs-accent (gold) on --rs-bg 8.9, on --rs-surface 8.2; button text #101311 on gold 8.9; --rs-tag-fg
  * on --rs-tag-bg 11.3; --rs-field-line (control edges) 4.0 on --rs-bg. Connector bar text #eef1ea on #07090a 17.5,
  * nav gold on the bar 9.5, tagline 9.3. Traces, pads, vias and designators' colours are decoration.
  */
 :root {
-  --rs-bg: #101311;
-  --rs-surface: #181c19;
-  --rs-fg: #eef1ea;
-  --rs-muted: #aab3aa;
-  --rs-line: #2e352f;
-  --rs-field-line: #6d776e;
-  --rs-hover: rgb(217 173 79 / 12%);
-  --rs-accent: #d9ad4f;
-  --rs-button: #d9ad4f;
-  --rs-button-hover: #e8c26c;
-  --rs-on-button: #101311;
-  --rs-focus: #f3d27e;
-  --rs-tag-bg: #252a26;
-  --rs-tag-fg: #dfe4dc;
-  --rs-code-bg: #0a0c0b;
-  --rs-code-fg: #eef1ea;
-  --rs-quote: #d9ad4f;
-  --ts-gold: #d9ad4f;
-  --ts-trace: #8a7034;
-  --ts-bar: #07090a;
-  --ts-via: rgb(217 173 79 / 12%);
+  --rs-bg: #f4f1e6;
+  --rs-surface: #fffdf6;
+  --rs-fg: #161a17;
+  --rs-muted: #565e56;
+  --rs-line: #d5cfbd;
+  --rs-field-line: #817b68;
+  --rs-hover: rgb(122 86 0 / 10%);
+  --rs-accent: #7a5600;
+  --rs-button: #7a5600;
+  --rs-button-hover: #674800;
+  --rs-on-button: #ffffff;
+  --rs-focus: #7a5600;
+  --rs-tag-bg: #e6e1d1;
+  --rs-tag-fg: #3a403a;
+  --rs-code-bg: #ebe7d9;
+  --rs-code-fg: #161a17;
+  --rs-quote: #7a5600;
+  --ts-gold: #7a5600;
+  --ts-trace: #b39a55;
+  --ts-bar: #e9e4d3;
+  --ts-via: rgb(122 86 0 / 14%);
   --ts-display: var(--font-display, ui-monospace), ui-monospace, Menlo, monospace;
   --rs-font: var(--font-body, -apple-system), -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", "Sukhumvit Set", Thonburi, sans-serif;
   --rs-mono: var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color-scheme: dark;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rs-bg: #101311; --rs-surface: #181c19; --rs-fg: #eef1ea; --rs-muted: #aab3aa; --rs-line: #2e352f; --rs-field-line: #6d776e;
+    --rs-hover: rgb(217 173 79 / 12%); --rs-accent: #d9ad4f; --rs-button: #d9ad4f; --rs-button-hover: #e8c26c; --rs-on-button: #101311;
+    --rs-focus: #f3d27e; --rs-tag-bg: #252a26; --rs-tag-fg: #dfe4dc; --rs-code-bg: #0a0c0b; --rs-code-fg: #eef1ea; --rs-quote: #d9ad4f;
+    --ts-gold: #d9ad4f; --ts-trace: #8a7034; --ts-bar: #07090a; --ts-via: rgb(217 173 79 / 12%);
+  }
 }
 
 html, body { margin: 0; background: var(--rs-bg); }
