@@ -1,11 +1,148 @@
 @import "tailwindcss";
 @import "./reader-shell.css";
 
-html, body { margin: 0; background: var(--rs-bg); }
+/*
+ * Tech Space identity (round 2, 2026-12-11): a bare circuit board. Dark (the main look): matte black, ENIG-gold pads
+ * and traces, white silkscreen. Light: the same board with a white solder mask, dark-gold pads and black silkscreen.
+ * The theme follows the system setting, as the Reader shell does. Space Mono for
+ * headings, IBM Plex Sans for reading, JetBrains Mono for silkscreen labels. The top bar is an edge connector with
+ * gold fingers; the brand is a chip package; filters are square solder pads; each tool card is a part footprint with
+ * a designator (U1, U2...) and hangs off one gold bus. The Reader shell file stays byte for byte.
+ *
+ * Contrast, light (WCAG formula): --rs-fg on --rs-bg 15.6, on --rs-surface 17.3; --rs-muted 5.9 / 6.6; --rs-accent
+ * (dark gold) 5.9 / 6.5; button text #ffffff on dark gold 6.6; --rs-tag-fg on --rs-tag-bg 8.1; --rs-field-line 3.7 on
+ * --rs-bg. Connector bar (#e9e4d3): text 13.8, nav gold 5.2, tagline 5.3.
+ * Contrast, dark: --rs-fg on --rs-bg 16.4, on --rs-surface 15.1; --rs-muted on --rs-bg 8.7, on
+ * --rs-surface 8.0; --rs-accent (gold) on --rs-bg 8.9, on --rs-surface 8.2; button text #101311 on gold 8.9; --rs-tag-fg
+ * on --rs-tag-bg 11.3; --rs-field-line (control edges) 4.0 on --rs-bg. Connector bar text #eef1ea on #07090a 17.5,
+ * nav gold on the bar 9.5, tagline 9.3. Traces, pads, vias and designators' colours are decoration.
+ */
+:root {
+  --rs-bg: #f4f1e6;
+  --rs-surface: #fffdf6;
+  --rs-fg: #161a17;
+  --rs-muted: #565e56;
+  --rs-line: #d5cfbd;
+  --rs-field-line: #817b68;
+  --rs-hover: rgb(122 86 0 / 10%);
+  --rs-accent: #7a5600;
+  --rs-button: #7a5600;
+  --rs-button-hover: #674800;
+  --rs-on-button: #ffffff;
+  --rs-focus: #7a5600;
+  --rs-tag-bg: #e6e1d1;
+  --rs-tag-fg: #3a403a;
+  --rs-code-bg: #ebe7d9;
+  --rs-code-fg: #161a17;
+  --rs-quote: #7a5600;
+  --ts-gold: #7a5600;
+  --ts-trace: #b39a55;
+  --ts-bar: #e9e4d3;
+  --ts-via: rgb(122 86 0 / 14%);
+  --ts-display: var(--font-display, ui-monospace), ui-monospace, Menlo, monospace;
+  --rs-font: var(--font-body, -apple-system), -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", "Sukhumvit Set", Thonburi, sans-serif;
+  --rs-mono: var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rs-bg: #101311; --rs-surface: #181c19; --rs-fg: #eef1ea; --rs-muted: #aab3aa; --rs-line: #2e352f; --rs-field-line: #6d776e;
+    --rs-hover: rgb(217 173 79 / 12%); --rs-accent: #d9ad4f; --rs-button: #d9ad4f; --rs-button-hover: #e8c26c; --rs-on-button: #101311;
+    --rs-focus: #f3d27e; --rs-tag-bg: #252a26; --rs-tag-fg: #dfe4dc; --rs-code-bg: #0a0c0b; --rs-code-fg: #eef1ea; --rs-quote: #d9ad4f;
+    --ts-gold: #d9ad4f; --ts-trace: #8a7034; --ts-bar: #07090a; --ts-via: rgb(217 173 79 / 12%);
+  }
+}
 
-/* Tool page: the logo (when the entry has a real one), the official-site link and my note. */
+html, body { margin: 0; background: var(--rs-bg); }
+/* The board: matte black with a sparse grid of plated vias (rings, not dots). */
+.rs { background-color: var(--rs-bg); background-image: radial-gradient(circle, transparent 2px, var(--ts-via) 2.4px 3.6px, transparent 4px); background-size: 40px 40px; background-position: 12px 12px; }
+
+.rs-brand, .rs-head h1, .rs-article-head h1, .rs-entry h2, .rs-entry h3, .rs-empty h2, .rs-prose :where(h1, h2, h3, h4) { font-family: var(--ts-display); }
+.rs-eyebrow, .rs-entry-meta, .rs-tag, .rs-chip, .rs-count, .rs-meta, .rs-search-label, .rs-pager a span, .rs-button, .rs-plain, .rs-nav a, .rs-foot { font-family: var(--rs-mono); }
+
+/* Top bar: an edge connector. A black strip whose lower edge is a row of gold fingers; the brand is a chip package
+   (a black body with gold legs and a pin-1 dot); nav links are gold-rimmed pads. */
+.rs .rs-top { position: sticky; padding-top: 6px; padding-bottom: 14px; background: var(--ts-bar); border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.rs .rs-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--ts-gold) 0 16px, transparent 16px 24px); pointer-events: none; }
+.rs .rs-brand { align-items: center; gap: 12px; padding-top: 0; color: var(--rs-fg); font-size: 18px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.rs .rs-brand::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 3px; background:
+  radial-gradient(circle at 7px 7px, var(--ts-gold) 2px, transparent 2.5px),
+  linear-gradient(#1e2320, #1e2320) center / 20px 20px no-repeat,
+  repeating-linear-gradient(90deg, transparent 0 6px, var(--ts-gold) 6px 9px, transparent 9px 12px) center / 22px 100% no-repeat; }
+.rs .rs-brand small { color: var(--rs-muted); font-family: var(--rs-mono); font-size: 12px; font-weight: 400; letter-spacing: .02em; text-transform: none; }
+.rs .rs-nav ul { gap: 0 8px; }
+.rs .rs-nav a { padding: 0 14px; border: 2px solid var(--ts-gold); border-radius: 2px; color: var(--ts-gold); font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+.rs .rs-nav a:hover { background: var(--rs-hover); }
+.rs .rs-nav a[aria-current="page"] { background: var(--ts-gold); color: var(--rs-on-button); font-weight: 700; }
+.rs .rs-top :focus-visible { outline-color: var(--rs-focus); }
+
+/* Page head: silkscreen eyebrow in a component outline, a monospaced headline. */
+.rs-head .rs-eyebrow, .rs-article-head .rs-eyebrow { display: inline-block; padding: 2px 10px; border: 1px solid var(--rs-fg); color: var(--rs-fg); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.rs-head h1, .rs-article-head h1 { font-size: clamp(32px, 5vw, 54px); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; }
+.rs-head .rs-lede { color: var(--rs-muted); }
+
+/* Search and filters: square pads, no pills. */
+.rs .rs-button, .rs .rs-plain, .rs .rs-chip, .rs .rs-search input, .rs .rs-back, .rs .rs-copy, .rs .rs-skip { border-radius: 2px; }
+.rs .rs-button { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 22%); }
+.rs .rs-plain { color: var(--rs-accent); text-decoration: underline; text-underline-offset: 4px; }
+.rs .rs-search input { border-width: 2px; background: var(--rs-code-bg); color: var(--rs-fg); font-family: var(--rs-mono); }
+.rs .rs-search-label { padding-left: 0; color: var(--rs-muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.rs .rs-chip { border: 2px solid var(--ts-gold); background: transparent; color: var(--ts-gold); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+/* Full opacity: the shell's .85 would take the light theme's dark gold count below 4.5:1. */
+.rs .rs-chip small { color: inherit; opacity: 1; }
+.rs .rs-chip[aria-current="page"] { border-color: var(--ts-gold); background: var(--ts-gold); color: var(--rs-on-button); }
+.rs .rs-count { color: var(--rs-muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Signature: every tool card is a part footprint on one gold bus. The bus runs down the left, a branch reaches each
+   card at a square SMD pad, and the card carries a silkscreen designator (U1, U2...) in its corner. Decoration only:
+   the designators are generated content with empty alt text, so screen readers skip them. */
+.rs .rs-toolbar + .rs-count { margin-top: 16px; }
+.rs .rs-count + .rs-list { margin-top: 20px; }
+.rs .rs-list:not([data-layout="cards"]) { gap: 18px; padding-left: 36px; counter-reset: part; }
+.rs .rs-list:not([data-layout="cards"]) > li { position: relative; counter-increment: part; }
+.rs .rs-list:not([data-layout="cards"]) > li + li { border-top: 0; }
+.rs .rs-list:not([data-layout="cards"]) > li::before { content: ""; position: absolute; left: -24px; top: 32px; width: 24px; height: 3px; background: var(--ts-trace); }
+.rs .rs-list:not([data-layout="cards"]) > li::after { content: ""; position: absolute; z-index: 1; left: -31px; top: 26px; width: 14px; height: 14px; background: var(--ts-gold); border-radius: 1px; }
+.rs .rs-list:not([data-layout="cards"]) > li:not(:last-child) > .rs-entry::before { content: ""; position: absolute; left: -26px; top: 32px; width: 3px; height: calc(100% + 18px); background: var(--ts-trace); }
+.rs .rs-list .rs-entry { gap: 8px; padding: 20px 22px 20px 30px; background: var(--rs-surface); border: 2px solid var(--rs-line); border-radius: 2px; }
+/* Gold legs down the card's left edge, like the pins of a chip. */
+.rs .rs-list .rs-entry > :first-child::before { content: ""; position: absolute; left: 8px; top: 16px; bottom: 16px; width: 8px; background: repeating-linear-gradient(180deg, var(--ts-gold) 0 6px, transparent 6px 14px); opacity: .7; pointer-events: none; }
+.rs .rs-list:not([data-layout="cards"]) .rs-entry::after { content: "U" counter(part); content: "U" counter(part) / ""; position: absolute; top: 10px; right: 12px; color: var(--rs-muted); font-family: var(--rs-mono); font-size: 12px; letter-spacing: .08em; pointer-events: none; }
+.rs .rs-list .rs-entry:hover { border-color: var(--ts-gold); }
+.rs .rs-entry h2, .rs .rs-entry h3 { font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+.rs .rs-entry:hover .rs-entry-link { color: var(--rs-accent); }
+.rs .rs-entry-meta { padding-right: 32px; color: var(--rs-accent); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.rs .rs-tag { border: 1px solid var(--rs-line); border-radius: 2px; font-size: 12px; }
+
+.rs .rs-empty { border: 2px dashed var(--ts-gold); border-radius: 2px; background: var(--rs-surface); }
+
+/* Tool page */
 .ts-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0 0 20px; }
-.ts-logo { width: 48px; height: 48px; object-fit: contain; }
+.ts-logo { width: 48px; height: 48px; object-fit: contain; padding: 4px; border: 2px solid var(--ts-gold); border-radius: 2px; background: #ffffff; }
 .ts-note { max-width: var(--rs-measure); margin: 0 0 24px; padding: 12px 16px; border-left: 3px solid var(--rs-quote); background: var(--rs-surface); font-size: 16px; line-height: 1.6; }
-/* The named sites in the usage sentence are links: underlined, so they do not rely on colour alone. */
 .ts-note a { color: var(--rs-accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.rs .rs-article-head { border-bottom: 2px dashed var(--ts-trace); }
+.rs .rs-prose pre { border-radius: 2px; border-color: var(--ts-trace); }
+.rs .rs-pager a { border: 2px solid var(--rs-line); border-radius: 2px; background: var(--rs-surface); }
+.rs .rs-pager a:hover { border-color: var(--ts-gold); }
+
+/* Footer: the board's V-score, a dashed break line where the panel is snapped off, with silkscreen links below. */
+.rs .rs-foot { position: relative; margin-top: 24px; padding-top: 20px; border-top: 2px dashed var(--ts-trace); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.rs .rs-foot a { color: var(--rs-muted); }
+.rs .rs-foot a:hover { color: var(--ts-gold); }
+.rs .rs-foot p { text-transform: none; letter-spacing: 0; }
+
+@media (max-width: 640px) {
+  .rs .rs-top { padding-bottom: 14px; }
+  .rs .rs-nav { margin-left: 0; padding-bottom: 6px; }
+  .rs .rs-list:not([data-layout="cards"]) { padding-left: 26px; }
+  .rs .rs-list:not([data-layout="cards"]) > li::before { left: -18px; width: 18px; }
+  .rs .rs-list:not([data-layout="cards"]) > li::after { left: -25px; }
+  .rs .rs-list:not([data-layout="cards"]) > li:not(:last-child) > .rs-entry::before { left: -20px; }
+  .rs .rs-list .rs-entry { padding: 18px 16px 18px 26px; }
+  .rs .rs-list .rs-entry > :first-child::before { left: 6px; }
+}
+@media (forced-colors: active) {
+  .rs .rs-top::after, .rs .rs-brand::before, .rs .rs-list > li::before, .rs .rs-list > li::after, .rs .rs-list .rs-entry::before, .rs .rs-list .rs-entry > :first-child::before { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; }
+  .rs .rs-nav a, .rs .rs-chip { border-color: CanvasText; }
+}
