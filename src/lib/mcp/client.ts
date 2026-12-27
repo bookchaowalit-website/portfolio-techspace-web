@@ -14,6 +14,8 @@ export type StackPage = {
 
 export type SchemaDocument = Record<string, unknown>;
 
+const TIME_LIMIT_MS = 10_000;
+
 function buildUrl(path: string, base?: string) {
     if (!base) return path; // relative
     return `${base.replace(/\/$/, '')}${path.startsWith('/') ? path : `/${path}`}`;
@@ -32,7 +34,7 @@ export async function fetchDiscovery(baseUrl?: string, token?: string): Promise<
     const url = buildUrl('/api/mcp/discovery', baseUrl);
     const headers: Record<string, string> = { Accept: 'application/json' };
     if (token) headers['Authorization'] = `Bearer ${token}`;
-    const res = await fetch(url, { headers });
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(TIME_LIMIT_MS) });
     if (!res.ok) throw new Error(`Failed to fetch discovery: ${res.status} ${res.statusText}`);
     return (await res.json()) as Discovery;
 }
@@ -41,7 +43,7 @@ export async function fetchSchema(baseUrl?: string, token?: string): Promise<Sch
     const url = buildUrl('/api/mcp/schema', baseUrl);
     const headers: Record<string, string> = { Accept: 'application/json' };
     if (token) headers['Authorization'] = `Bearer ${token}`;
-    const res = await fetch(url, { headers });
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(TIME_LIMIT_MS) });
     if (!res.ok) throw new Error(`Failed to fetch schema: ${res.status} ${res.statusText}`);
     return (await res.json()) as SchemaDocument;
 }
@@ -54,7 +56,7 @@ export async function fetchStacks(
     const url = buildUrl(`/api/mcp/data/stacks${q}`, baseUrl);
     const headers: Record<string, string> = { Accept: 'application/json' };
     if (token) headers['Authorization'] = `Bearer ${token}`;
-    const res = await fetch(url, { headers });
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(TIME_LIMIT_MS) });
     if (!res.ok) throw new Error(`Failed to fetch stacks: ${res.status} ${res.statusText}`);
     return (await res.json()) as StackPage;
 }
