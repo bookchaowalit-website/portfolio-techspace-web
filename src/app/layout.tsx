@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { geistSans, geistMono, preloadFonts } from "./fonts";
 import { OG_IMAGE, SITE_URL } from "@/lib/site";
 import "./globals.css";
-
-// Font variables sit on <html>: the Reader shell tokens live on :root and read them from there.
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const DESCRIPTION = "A catalogue of the tools Bookchaowalit uses, each with a short MDX write-up, plus an MCP endpoint over the catalogue.";
 
@@ -31,6 +27,7 @@ const jsonLd = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  preloadFonts(geistSans, geistMono);
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
