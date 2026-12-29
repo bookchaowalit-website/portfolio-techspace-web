@@ -1,7 +1,7 @@
 # Techspace design
 
 Since 2026-11-19 the site uses the shared **Reader shell** (`src/app/reader-shell.css`,
-`src/components/reader-shell.tsx`, rules in `READER.md`): Geist via next/font, the `--rs-*` light/dark
+`src/components/reader-shell.tsx`, rules in `READER.md`): Geist via `src/app/fonts.ts`, the `--rs-*` light/dark
 tokens, one top bar and a footer back to bookchaowalit.com (plus Source, Privacy, Status and the MCP endpoint).
 
 - Home: page head, a GET search and category chips (counts follow the search; only categories the content has),
