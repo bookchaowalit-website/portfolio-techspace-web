@@ -1,14 +1,21 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
+import matter from "gray-matter";
 import { expect, open, test } from "./fixtures";
 
 // What the site should show is read from the content files, not from the app.
-const stacks = [
-  { slug: "databricks", name: "Databricks", category: "AI/ML" },
-  { slug: "roboflow", name: "Roboflow", category: "AI/ML" },
-  { slug: "rust", name: "Rust", category: "Backend" },
-  { slug: "nextjs", name: "Next.js", category: "Frontend" },
-  { slug: "react", name: "React", category: "Frontend" },
-  { slug: "typescript", name: "TypeScript", category: "Frontend" },
-];
+const CONTENT = join(__dirname, "../content/stacks");
+const stacks = readdirSync(CONTENT, { recursive: true, encoding: "utf8" })
+  .filter((file) => /\.mdx?$/.test(file))
+  .map((file) => {
+    const { data } = matter(readFileSync(join(CONTENT, file), "utf8"));
+    return {
+      slug: basename(file).replace(/\.mdx?$/, ""),
+      name: String(data.name),
+      category: String(data.category),
+    };
+  });
+const inFrontend = stacks.filter((stack) => stack.category === "Frontend").length;
 const status = (page: import("@playwright/test").Page, text: string) =>
   expect(page.getByRole("status").filter({ hasText: text })).toBeVisible();
 const MCP_HEADERS = {
@@ -23,6 +30,7 @@ test("home: lists every tool, a category chip and a search narrow it, and the ch
   page,
 }) => {
   await open(page);
+  expect(stacks.length).toBeGreaterThan(0);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The tools I use, and why.");
   await status(page, `${stacks.length} tools`);
 
@@ -31,9 +39,9 @@ test("home: lists every tool, a category chip and a search narrow it, and the ch
     .getByRole("link", { name: /^Frontend/ })
     .click();
   await expect(page).toHaveURL((url) => url.searchParams.get("category") === "Frontend");
-  await status(page, "Showing 3 of 6 tools in Frontend");
+  await status(page, `Showing ${inFrontend} of ${stacks.length} tools in Frontend`);
   await page.reload();
-  await status(page, "Showing 3 of 6 tools in Frontend");
+  await status(page, `Showing ${inFrontend} of ${stacks.length} tools in Frontend`);
 
   await page.getByRole("searchbox", { name: "Search tools" }).fill("hooks");
   await page.getByRole("searchbox", { name: "Search tools" }).press("Enter");
@@ -41,14 +49,14 @@ test("home: lists every tool, a category chip and a search narrow it, and the ch
     (url) =>
       url.searchParams.get("q") === "hooks" && url.searchParams.get("category") === "Frontend",
   );
-  await status(page, "Showing 1 of 6 tools in Frontend");
+  await status(page, `Showing 1 of ${stacks.length} tools in Frontend`);
   await expect(page.getByRole("link", { name: "React", exact: true })).toBeVisible();
 
   await page.getByRole("searchbox", { name: "Search tools" }).fill("zzz-no-such-tool");
   await page.getByRole("searchbox", { name: "Search tools" }).press("Enter");
   await expect(page.getByRole("heading", { name: "No tool matches" })).toBeVisible();
   await page.getByRole("link", { name: "Show all tools" }).click();
-  await status(page, "6 tools");
+  await status(page, `${stacks.length} tools`);
 });
 
 test("a tool page shows its write-up, an outside link and a way to the next tool", async ({
@@ -70,7 +78,7 @@ test("a tool page shows its write-up, an outside link and a way to the next tool
   await pager.getByRole("link", { name: /Next tool/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).not.toHaveText("React");
   await page.getByRole("link", { name: "← All tools" }).click();
-  await status(page, "6 tools");
+  await status(page, `${stacks.length} tools`);
 
   for (const stack of stacks)
     expect((await request.get(`/stack/${stack.slug}`)).status()).toBe(200);
@@ -116,7 +124,7 @@ test("the MCP endpoint lists its tools and answers with the real stacks", async 
   expect(JSON.stringify(found)).toContain("Rust");
   const die = (await rpc("tools/call", { name: "roll_dice", arguments: { sides: 6 } })).result
     .content[0].text;
-  expect(die).toMatch(/[1-6]/);
+  expect(die).toMatch(/You rolled a [1-6]!$/);
 });
 
 test("the MCP endpoint is readable from another site (CORS) and describes itself", async ({
@@ -139,7 +147,7 @@ test("the MCP endpoint is readable from another site (CORS) and describes itself
   const discovery = await request.get("/api/mcp/discovery");
   expect(discovery.status()).toBe(200);
   expect(await discovery.text()).toContain("mcp");
-  expect((await request.get("/api/mcp/health")).status()).toBeLessThan(500);
+  expect((await request.get("/api/mcp/health")).status()).toBe(200);
 });
 
 test("security headers, 404 page, redirect of the old list, sitemap, robots and health", async ({
