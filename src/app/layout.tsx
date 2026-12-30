@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { geistSans, geistMono, preloadFonts } from "./fonts";
+import { jetbrainsMono, plexSans, preloadFonts, spaceMono } from "./fonts";
 import { OG_IMAGE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -27,9 +27,9 @@ const jsonLd = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  preloadFonts(geistSans, geistMono);
+  preloadFonts(spaceMono, plexSans, jetbrainsMono);
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${spaceMono.variable} ${plexSans.variable} ${jetbrainsMono.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
