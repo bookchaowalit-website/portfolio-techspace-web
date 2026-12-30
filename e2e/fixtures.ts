@@ -20,6 +20,12 @@ export async function watch(page: Page, baseURL: string, failing: () => boolean 
     if (!failing() && response.status() >= 400 && response.url().startsWith(baseURL))
       problems.push(`${response.status()} ${response.url()}`);
   });
+  page.on("requestfailed", (request) => {
+    // A request the browser drops because the visitor moved on is not a fault.
+    const reason = request.failure()?.errorText ?? "failed";
+    if (!failing() && reason !== "net::ERR_ABORTED" && request.url().startsWith(baseURL))
+      problems.push(`${reason} ${request.url()}`);
+  });
   return async function check() {
     const over = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
