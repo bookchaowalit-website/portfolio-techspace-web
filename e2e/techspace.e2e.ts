@@ -6,11 +6,11 @@ import { expect, open, test } from "./fixtures";
 // What the site should show is read from the content files, not from the app.
 const CONTENT = join(__dirname, "../content/stacks");
 const stacks = readdirSync(CONTENT, { recursive: true, encoding: "utf8" })
-  .filter((file) => /\.mdx?$/.test(file))
+  .filter((file) => file.endsWith(".mdx"))
   .map((file) => {
     const { data } = matter(readFileSync(join(CONTENT, file), "utf8"));
     return {
-      slug: basename(file).replace(/\.mdx?$/, ""),
+      slug: basename(file, ".mdx"),
       name: String(data.name),
       category: String(data.category),
     };
