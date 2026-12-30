@@ -63,6 +63,9 @@ html, body { margin: 0; background: var(--rs-bg); }
 /* Top bar: an edge connector. A black strip whose lower edge is a row of gold fingers; the brand is a chip package
    (a black body with gold legs and a pin-1 dot); nav links are gold-rimmed pads. */
 .rs .rs-top { position: sticky; padding-top: 6px; padding-bottom: 14px; background: var(--ts-bar); border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* This bar is 20px taller than the shell's: keep what the page jumps to clear of it. */
+@media (min-width: 641px) { html { scroll-padding-top: 88px; } }
+@media (min-width: 641px) and (max-width: 1023px) { html { scroll-padding-top: 136px; } }
 .rs .rs-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--ts-gold) 0 16px, transparent 16px 24px); pointer-events: none; }
 .rs .rs-brand { align-items: center; gap: 12px; padding-top: 0; color: var(--rs-fg); font-size: 18px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .rs .rs-brand::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 3px; background:
@@ -133,7 +136,8 @@ html, body { margin: 0; background: var(--rs-bg); }
 .rs .rs-foot p { text-transform: none; letter-spacing: 0; }
 
 @media (max-width: 640px) {
-  .rs .rs-top { padding-bottom: 14px; }
+  /* The bar wraps to two rows here: like the shell's, it scrolls away instead of covering what the page jumps to. */
+  .rs .rs-top { position: relative; padding-bottom: 14px; }
   .rs .rs-nav { margin-left: 0; padding-bottom: 6px; }
   .rs .rs-list:not([data-layout="cards"]) { padding-left: 26px; }
   .rs .rs-list:not([data-layout="cards"]) > li::before { left: -18px; width: 18px; }
