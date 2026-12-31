@@ -8,3 +8,10 @@ it.skipIf(process.env.SKIP_E2E === "1" && !process.env.CI)("the browser workflow
   const run = spawnSync(process.execPath, ["e2e/run.mjs"], { stdio: "inherit", env, timeout: 540_000 });
   expect(run.status).toBe(0);
 });
+
+// The server tests use the build that the browser tests above made.
+it.skipIf(process.env.SKIP_E2E === "1" && !process.env.CI)("the built site passes the server tests", { timeout: 300_000 }, () => {
+  const env = { ...process.env, NODE_ENV: "production", VITEST: "" } as NodeJS.ProcessEnv;
+  const run = spawnSync(process.execPath, ["tests/server/run.mjs", "--built"], { stdio: "inherit", env, timeout: 240_000 });
+  expect(run.status).toBe(0);
+});

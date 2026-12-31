@@ -5,6 +5,8 @@ export async function GET(request: Request) {
     const guarded = authGuard(request);
     if (guarded) return NextResponse.json(guarded.body, { status: guarded.status, headers: guarded.headers });
     const res = getStacks(request);
+    // A 304 answer may not carry a body, and NextResponse.json would write one.
+    if (res.status === 304) return new NextResponse(null, { status: 304, headers: res.headers });
     return NextResponse.json(res.body, { status: res.status, headers: res.headers });
 }
 
