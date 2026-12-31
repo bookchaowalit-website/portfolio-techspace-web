@@ -47,6 +47,9 @@
     "@modelcontextprotocol/sdk": "1.32.1",
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.4"
+    },
+    "@sentry/bundler-plugins": {
+      "glob": "^15.0.5"
     }
   }
 }
